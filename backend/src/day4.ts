@@ -69,7 +69,7 @@ const successResponse: SuccessResponse = {
   status: "success",
   data: {
     id: 1,
-    name: "John Doe"
+    name: "Bhavesh yadav"
   }
 };
 const errorResponse: ErrorResponse = {
