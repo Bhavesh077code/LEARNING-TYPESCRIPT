@@ -108,3 +108,65 @@ const expenseResponse = userResponse<Expense>(
   "No errors",
 );
 console.log(expenseResponse);
+
+
+
+
+
+//Create a generic class that supports:
+//- Adding records.
+//- Finding a record by ID.
+//- Returning all records.
+//- Deleting a record.
+//Constrain your generic so each record has a numeric ID.
+
+
+interface Record {
+  id: number;
+}
+
+class RecordManager<T extends Record> {
+    private records: T[] = [];
+
+    addRecord(record: T): T | undefined {
+       this. records.push(record);
+       return record;
+    }
+
+    findRecordById(id: number): T | undefined {
+        return this.records.find(record => record.id === id);
+    }
+
+    getAllRecords(): T[] {
+        return this.records;
+    }
+
+    deleteRecord(id: number): boolean {
+        const Record = this.records.length;
+        this.records = this.records.filter(record => record.id !== id);
+        return this.records.length < Record;
+    }
+}
+
+interface UserRecord extends Record {
+    name: string;
+    age: number;
+}
+
+interface User {
+    id: number;
+    name: string;
+    age: number;
+}
+
+const userRepo = new RecordManager<User>();
+
+userRepo.addRecord({ id: 1, name: "Aarav", age: 25 });
+userRepo.addRecord({ id: 2, name: "Sita", age: 28 });
+
+console.log(userRepo.findRecordById(1)); // { id: 1, name: "Aarav", age: 25 }
+console.log(userRepo.getAllRecords());    // Both users
+console.log(userRepo.deleteRecord(2));   // true
+
+// ❌ TypeScript Error: Property 'id' is missing in type '{ title: string; }'
+// const invalidRepo = new RecordManager<{ title: string }>();
