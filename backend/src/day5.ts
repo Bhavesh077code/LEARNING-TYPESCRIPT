@@ -26,9 +26,6 @@ console.log(isActive); // Output: true
 console.log(userDetails); // Output: { name: "John", age: 30 }
 console.log(successresponse); // Output: { success: true, message: "User fetched successfully" }
 
-
-
-
 // Generic functions with arrays
 
 function getFirstElement<T>(arr: T[]): T | undefined {
@@ -46,8 +43,66 @@ const object = getFirstElement<{ id: number; name: string }>([
   { id: 2, name: "Jane" },
 ]);
 
-
 console.log(number); // Output: 1
 console.log(string);
 console.log(boolean);
 console.log(object); // Output: { id: 1, name: "John" }
+
+
+
+//Generic interface
+// Generic interfaces allow you to define a contract for objects that can work with different data types while maintaining type safety.
+interface response<T> {
+  success: boolean;
+  message: string;
+  data: T;
+}
+
+interface User {
+  id: number;
+  name: string;
+  age: number;
+  email: string;
+}
+
+interface Product {
+  id: number;
+  name: string;
+  price: number;
+}
+
+function createRespone<T>(
+  success: boolean,
+  message: string,
+  data: T,
+): response<T> {
+  return {
+    success,
+    message,
+    data,
+  };
+}
+
+
+const userResponse = createRespone<User>(true, "User fetched successfully", {
+  id: 1,
+  name: "Bhavesh Yadav",
+  age: 20,
+  email: "bhavesh21@gmail.com",
+});
+
+
+
+const productResponse = createRespone<Product>(
+  true,
+  "Product fetched successfully",
+  {
+    id: 1,
+    name: "Laptop",
+    price: 100000,
+  }
+);
+
+
+console.log(userResponse); // Output: { success: true, message: "User fetched successfully", data: { id: 1, name: "Bhavesh Yadav", age: 20, email: "bhavesh21@gmail.com" } }
+console.log(productResponse); // Output: { success: true, message: "Product fetched successfully", data: { id: 1, name: "Laptop", price: 999.99 } }
