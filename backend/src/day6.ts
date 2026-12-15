@@ -74,7 +74,6 @@ function userResponse<T>(
   };
 }
 
-
 const userResponse1 = userResponse<User>(true, "User fetched successfully", {
   id: 1,
   name: "Bhavesh Yadav",
@@ -93,14 +92,14 @@ const productResponse = userResponse<Product>(
     id: 1,
     title: "Laptop",
     price: 1000,
-  }
+  },
 );
 console.log(productResponse);
 
 const expenseResponse = userResponse<Expense>(
   true,
   "Expense fetched successfully",
-    {
+  {
     id: 1,
     category: "Food",
     amount: 50,
@@ -109,10 +108,6 @@ const expenseResponse = userResponse<Expense>(
 );
 console.log(expenseResponse);
 
-
-
-
-
 //Create a generic class that supports:
 //- Adding records.
 //- Finding a record by ID.
@@ -120,43 +115,42 @@ console.log(expenseResponse);
 //- Deleting a record.
 //Constrain your generic so each record has a numeric ID.
 
-
 interface Record {
   id: number;
 }
 
 class RecordManager<T extends Record> {
-    private records: T[] = [];
+  private records: T[] = [];
 
-    addRecord(record: T): T | undefined {
-       this. records.push(record);
-       return record;
-    }
+  addRecord(record: T): T | undefined {
+    this.records.push(record);
+    return record;
+  }
 
-    findRecordById(id: number): T | undefined {
-        return this.records.find(record => record.id === id);
-    }
+  findRecordById(id: number): T | undefined {
+    return this.records.find((record) => record.id === id);
+  }
 
-    getAllRecords(): T[] {
-        return this.records;
-    }
+  getAllRecords(): T[] {
+    return this.records;
+  }
 
-    deleteRecord(id: number): boolean {
-        const Record = this.records.length;
-        this.records = this.records.filter(record => record.id !== id);
-        return this.records.length < Record;
-    }
+  deleteRecord(id: number): boolean {
+    const Record = this.records.length;
+    this.records = this.records.filter((record) => record.id !== id);
+    return this.records.length < Record;
+  }
 }
 
 interface UserRecord extends Record {
-    name: string;
-    age: number;
+  name: string;
+  age: number;
 }
 
 interface User {
-    id: number;
-    name: string;
-    age: number;
+  id: number;
+  name: string;
+  age: number;
 }
 
 const userRepo = new RecordManager<User>();
@@ -165,8 +159,25 @@ userRepo.addRecord({ id: 1, name: "Aarav", age: 25 });
 userRepo.addRecord({ id: 2, name: "Sita", age: 28 });
 
 console.log(userRepo.findRecordById(1)); // { id: 1, name: "Aarav", age: 25 }
-console.log(userRepo.getAllRecords());    // Both users
-console.log(userRepo.deleteRecord(2));   // true
+console.log(userRepo.getAllRecords()); // Both users
+console.log(userRepo.deleteRecord(2)); // true
 
-// ❌ TypeScript Error: Property 'id' is missing in type '{ title: string; }'
-// const invalidRepo = new RecordManager<{ title: string }>();
+//Create a function that accepts an object and one of its valid keys, then returns the corresponding value with the correct type.
+
+function getPropertyValue<T, K extends keyof T>(obj: T, key: K): T[K] {
+  return obj[key];
+}
+
+const User = {
+  id: 1,
+  name: "Bhavesh Yadav",
+  isActive: true,
+};
+
+const userid = getPropertyValue(User, "id");
+const userName = getPropertyValue(User, "name");
+const userActive = getPropertyValue(User, "isActive");
+
+console.log(userid);
+console.log(userName);
+console.log(userActive);
