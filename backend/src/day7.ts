@@ -236,7 +236,8 @@ console.log(userResponse);
 
 
 
-
+// With partial
+//Partial makes every property optional.
 interface user {
   id: number;
   name: string;
@@ -252,3 +253,18 @@ const userData : userDetail = {
 }
 
 console.log(userData)
+
+
+// Without Partial
+//Without Partial, all properties would be required.
+interface people{
+    id:number,
+    name: string
+}
+
+const printUser: people ={
+ id: 5,
+  name: "Bhavesh"
+}
+
+console.log(printUser)
