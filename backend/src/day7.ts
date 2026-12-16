@@ -191,7 +191,8 @@ function updateOrderPayment(
   }
 
   return createSuccessResponse(updated, `Payment status updated successfully ${status}`);
-}
+} 
+
 
 //-----------------------------------
 // Testting Response
@@ -212,3 +213,42 @@ const orderResponse = createOrder(2, [
   { productId: 1, quantity: 1, unitPrice: 1000 },
 ]);
 console.log(invalidOrderResponse);
+
+const userResponse = createOrder(2, [
+  { productId: 1, quantity: 1, unitPrice: 1000 },
+]);
+console.log(userResponse);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+interface user {
+  id: number;
+  name: string;
+  email: string;
+  role: userRole;
+}
+
+
+type userDetail = Partial<user>
+
+const userData : userDetail = {
+   email: "bhavesh00@gmail.com"
+}
+
+console.log(userData)
