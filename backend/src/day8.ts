@@ -35,3 +35,27 @@ const productDetail: Product = {
 }
 
 console.log(productDetail)
+
+
+//-------------------------------------------
+//PICK
+//-------------------------------------------
+
+//Pick select the specific properties from an existing type
+
+interface User {
+    id: number,
+    email: string,
+    name: string,
+    password: string
+}
+
+type publicDetail = Pick<User , "id" | "name" | "email" >
+
+const userDetail : publicDetail = {
+    id: 4,
+    name: "Bhavesh Yadav",
+    email: "bhavesh60@gmail.com"
+}
+
+console.log(userDetail)
