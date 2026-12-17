@@ -15,4 +15,23 @@ const user1 : userData ={
     address: "Lahan"
 }
 
-console.log(user1)
+console.log(user1);
+
+
+
+
+
+//Withou Required
+//not mandatory not need to print optional property
+interface  Product {
+    id: number,
+    productName: string,
+    description?: string
+}
+
+const productDetail: Product = {
+     id:4,
+     productName: "Laptop"
+}
+
+console.log(productDetail)
