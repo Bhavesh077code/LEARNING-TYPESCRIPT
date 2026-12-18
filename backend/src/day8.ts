@@ -12,7 +12,10 @@ type userData = Required<User>
 const user1 : userData ={
     id: 1,
     name: "Bhavesh Yadav",
-    address: "Lahan"
+    address: "Lahan",
+    email: "Bhavesh12@gmail.com",
+    password: "Bhavesh0537"
+
 }
 
 console.log(user1);
@@ -50,12 +53,71 @@ interface User {
     password: string
 }
 
-type publicDetail = Pick<User , "id" | "name" | "email" >
+type publicDetail = Pick<User , "id" | "name" | "email" | "password" >
+
+//OMIT
+//Omit removes selected properties.
+//type SafeUser = Omit<User, "password">;
 
 const userDetail : publicDetail = {
     id: 4,
     name: "Bhavesh Yadav",
-    email: "bhavesh60@gmail.com"
+    email: "bhavesh60@gmail.com",
+    password: "bhavesh",
 }
 
+
 console.log(userDetail)
+
+
+
+//Useful when sending user information to the frontend without exposing passwords.
+
+
+          //TODAY ASSIGNMENTS
+// 1. Create a User interface with 6 properties.
+// 2. Create UpdateUser using Partial.
+// 3. Create PublicUser using Pick.
+// 4. Create SafeUser using Omit.
+// 5. Create CompleteUser using Required.
+// 6. Create a Record for user roles and their permissions.
+
+
+
+interface Man {
+    id: number;
+    name: string;
+    email: string;
+    password: string;
+    age?: number;
+    address?: string;
+}
+
+ 
+type manDetail = Partial<Man>
+
+const printMan: manDetail ={
+    id: 1,
+    name: "Bhavesh yadav",
+    email: "Bhavesh59@gmail.com",
+    password: "Bhavesh12345",
+    age: 25,
+    address: "Kathmandu"
+}
+
+console.log(printMan)
+
+
+//PICK
+
+type publicUser = Pick<Man , "id" | "name" | "email" | "age" | "address" >
+
+const PublicUsers: publicUser ={
+    id:6,
+    name: "Bhavesh yadav",
+    email: "bhavesh43@gmail.com",
+    age: 23,
+    address:"Kathmandu"
+}
+
+console.log("PublicUser", PublicUsers)
