@@ -121,3 +121,45 @@ const PublicUsers: publicUser ={
 }
 
 console.log("PublicUser", PublicUsers)
+
+//OMIT
+
+
+type safeUser = Omit<Man , "password" >
+
+const safeUsers : safeUser ={
+    id:3,
+    name: "Bhavesh yadav",
+    email: "bhavesh35@gmail.com",
+    address: "Kathmandu",
+    age: 23
+}
+
+console.log(safeUsers)
+
+//REQUIRE 
+
+type RequireUser = Required<Man>
+
+const requireUsers: RequireUser ={
+    id: 9,
+    name: "Bhavesh Yadav",
+    email: "bhavesh4@gmail.com",
+    address: "Sirah",
+    age: 30,
+    password: "Bhavesh12345"
+}
+
+
+console.log(requireUsers)
+
+
+type userRole = "admin" | "user" | "manager"
+
+const permission :  Record<userRole, boolean> = {
+    admin: true,
+    user: false,
+    manager: true
+}
+
+console.log(permission)
