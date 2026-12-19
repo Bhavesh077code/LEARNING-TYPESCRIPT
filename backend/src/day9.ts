@@ -1,6 +1,8 @@
 // keyof, typeof and Indexed Access Types
 
-
+//-------------------------
+           //keyof
+//-------------------------
 function getValue<T, K extends keyof T>(
     object: T,
     key: K
@@ -24,3 +26,10 @@ const studentId = getValue(student, "id")
 console.log(studentId)
 console.log(studentName)
 console.log(studentAge)
+
+
+
+//-------------------------------
+//typeof
+//-------------------------------
+
