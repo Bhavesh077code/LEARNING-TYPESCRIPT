@@ -56,6 +56,7 @@ console.log(account.getBalance())
 
 
 // inheritance
+//A child class can inherit properties and methods from a parent class.
 class Person {
     constructor(public name: string) {}
 
@@ -75,4 +76,32 @@ const admin = new Admin("Bhavesh")
 console.log(admin.manageUser());
 console.log(admin.introduce())
 
+
+
+
+
+
+// Abstract Classes
+// An abstract class provides a blueprint that other classes must follow.
+
+
+abstract class Payment {
+    abstract pay(amount: number): void;
+
+    successMessage(): void{
+        console.log("Your patment is created successfully...")
+    }
+}
+
+
+class Esewapay extends Payment{
+    pay(amount: number): void{
+        console.log(`you pay. ${amount} using mobilebanking`)
+    }
+}
+
+const paymentobj = new Esewapay()
+
+ paymentobj.successMessage();
+ paymentobj.pay(1000)
 
