@@ -23,3 +23,56 @@ const user1 = new User("Bhavesh", "bhavesh12@gmail.com")
 
 console.log(user1.introduce())
 console.log(user1.introduce1())
+
+
+
+// Access Modifiers
+
+class Bankaccount {
+    public owner: string;
+    private balance: number;
+    protected accountType: string;
+
+    constructor(owner:string, balance:number){
+        this.owner = owner,
+        this.balance = balance,
+        this.accountType = "saving";
+    }
+
+    public getBalance(): number {
+        return  this.balance
+    }
+
+}
+
+const account = new Bankaccount("BHAVESH YADAV", 10000);
+
+
+console.log(account.owner);
+console.log(account.getBalance())
+
+
+
+
+
+// inheritance
+class Person {
+    constructor(public name: string) {}
+
+    introduce(): string {
+       return `Hello I'am ${this.name}`
+    }
+}
+
+class Admin extends Person {
+  manageUser(): string{
+    return "Admin can manage user"
+  }
+}
+
+const admin = new Admin("Bhavesh")
+
+console.log(admin.manageUser());
+console.log(admin.introduce())
+
+
