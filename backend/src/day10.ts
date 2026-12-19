@@ -105,3 +105,33 @@ const paymentobj = new Esewapay()
  paymentobj.successMessage();
  paymentobj.pay(1000)
 
+ //You cannot directly create an object of an abstract class.
+
+
+
+ //----------------------------------
+ //Implementing Interfaces
+ //----------------------------------
+
+
+ interface NotificationService{
+    send(message: string): void ;
+ }
+
+ class EmailNotification implements NotificationService{
+    send(message: string): void {
+        console.log(`Email send ${message}`)
+    }
+ }
+
+class SmsNotification implements NotificationService{
+    send(message: string): void{
+        console.log(`Sms send ${message}`)
+    }
+}
+ 
+const email = new EmailNotification();
+const sms = new SmsNotification();
+
+email.send("Hello Bhavesh!");
+sms.send("Your OTP is 1234");
