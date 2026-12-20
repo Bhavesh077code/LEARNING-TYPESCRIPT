@@ -94,3 +94,72 @@ const employee = new Employee("Bhavesh", 300 , "Developer", 50000000)
 
 employee.introduce();
 employee.showEmployeeDetail();
+
+
+
+// ==========================================
+// 4 & 5. Abstract Payment Class
+// ==========================================
+
+abstract class Payment {
+    constructor(protected amount: number) {}
+
+    abstract processPayment(): void;
+
+    showAmount(): void {
+        console.log(`Payment Amount: ${this.amount}`);
+    }
+}
+
+// Esewa Payment
+class EsewaPayment extends Payment {
+    processPayment(): void {
+        console.log(`Rs. ${this.amount} paid successfully through eSewa.`);
+    }
+}
+
+// Stripe Payment
+class StripePayment extends Payment {
+    processPayment(): void {
+        console.log(`$${this.amount} paid successfully through Stripe.`);
+    }
+}
+
+// Testing Payment Classes
+const esewa = new EsewaPayment(1500);
+esewa.showAmount();
+esewa.processPayment();
+
+const stripe = new StripePayment(100);
+stripe.showAmount();
+stripe.processPayment();
+
+
+// ==========================================
+// 6. Notification Interface
+// ==========================================
+
+interface Notification {
+    send(message: string): void;
+}
+
+// Email Notification
+class EmailNotification implements Notification {
+    send(message: string): void {
+        console.log(`Email Notification: ${message}`);
+    }
+}
+
+// SMS Notification
+class SMSNotification implements Notification {
+    send(message: string): void {
+        console.log(`SMS Notification: ${message}`);
+    }
+}
+
+// Testing Notification Classes
+const email = new EmailNotification();
+email.send("Welcome to our application!");
+
+const sms = new SMSNotification();
+sms.send("Your verification code is 123456.");
