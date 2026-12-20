@@ -56,3 +56,41 @@ account.deposit(5000);
 account.withdrow(2000)
 
 
+// ==========================================
+// 3. Person and Employee Classes (Inheritance)
+// ==========================================
+
+class Person{
+    constructor(
+        public name: string,
+        public age : number
+    ) {}
+
+
+    introduce(): void {
+        console.log(`My name is ${this.name}. I am ${this.age} years old`)
+    }
+}
+
+class Employee extends Person {
+    constructor(
+        name: string,
+        age: number,
+        public positon: string,
+        public salary: number
+    ) {
+        super(name, age)
+    }
+
+    showEmployeeDetail(): void{
+        console.log(`My name is ${this.name}`)
+        console.log(`I am ${this.age} Years old`)
+        console.log(`Positon ${this.positon}`)
+        console.log(`Salary ${this.salary}`)
+    }
+}
+
+const employee = new Employee("Bhavesh", 300 , "Developer", 50000000)
+
+employee.introduce();
+employee.showEmployeeDetail();
